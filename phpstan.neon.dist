@@ -1,0 +1,13 @@
+includes:
+    - vendor/nowo-tech/phpstan-frankenphp/ruleset-classic.neon
+    - vendor/nowo-tech/phpstan-frankenphp/ruleset-worker-strict.neon
+    - vendor/nowo-tech/phpstan-frankenphp/ruleset-hardening.neon
+
+parameters:
+    level: max
+    paths:
+        - src
+        - tests
+    excludePaths:
+        - tests/Fixtures/var/*
+    ignoreErrors: []
