@@ -15,7 +15,9 @@ REQ-RUNTIME-004 does not apply.
 
 `AiCrawlerCatalog::load()` reads the bundled `data/catalog.json`. Pass a path to read another copy (for example a file
 a consumer imported for an air-gapped host): `AiCrawlerCatalog::load('/srv/catalog/catalog.json')`. The schema version
-is checked; validate other copies against `AiCrawlerCatalog::schemaPath()` before trusting them.
+is checked; validate other copies against `AiCrawlerCatalog::schemaPath()` before trusting them. `load()` is meant for
+trusted files: it reads the whole file without a size cap, so never pass a path an untrusted party controls (check
+its size first if you must).
 
 ## Refreshing vendor ranges
 

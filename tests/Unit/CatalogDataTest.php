@@ -58,6 +58,21 @@ final class CatalogDataTest extends TestCase
         self::assertFalse($validator->validate($data, 'https://github.com/nowo-tech/ai-crawler-catalog/blob/main/schema/catalog.schema.json')->isValid());
     }
 
+    public function testTheSchemaRefusesIpLiteralAndSingleLabelUrls(): void
+    {
+        foreach (['https://127.0.0.1/ranges.json', 'https://localhost/ranges.json', 'https://[::1]/x', 'https://Example.COM/x', 'https://a@example.com/x', 'https://example.com:8443/x'] as $url) {
+            $validator = new Validator();
+            $validator->resolver()?->registerFile('https://github.com/nowo-tech/ai-crawler-catalog/blob/main/schema/catalog.schema.json', AiCrawlerCatalog::schemaPath());
+            $data = json_decode((string) file_get_contents(AiCrawlerCatalog::dataPath()), false, 64, JSON_THROW_ON_ERROR);
+            self::assertInstanceOf(stdClass::class, $data);
+            self::assertIsArray($data->operators);
+            self::assertInstanceOf(stdClass::class, $data->operators[0]);
+            $data->operators[0]->website = $url;
+
+            self::assertFalse($validator->validate($data, 'https://github.com/nowo-tech/ai-crawler-catalog/blob/main/schema/catalog.schema.json')->isValid(), $url);
+        }
+    }
+
     public function testIdsAndOperatorsAreUniqueAndReferenced(): void
     {
         $operators = [];

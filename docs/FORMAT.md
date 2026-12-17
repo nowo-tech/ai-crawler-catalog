@@ -57,9 +57,12 @@ allow "verified search engines" without listing each crawler.
 ## Range formats
 
 - `prefixes_json`: `{"creationTime": "...", "prefixes": [{"ipv4Prefix": "192.0.2.0/24"}, {"ipv6Prefix": "2001:db8::/32"}]}`.
-  Every vendor ranges file listed in 0.1.0 uses it (checked on 2026-12-17).
+  Every ranges file listed in 0.1.0 uses it except the SAIL document of `anthropic.agent` (checked on 2026-12-17).
 - `sail_toml`: a SAIL document (`draft-kelley-webbotauth-sail-00`, an individual Internet-Draft): TOML with
   `prefix_sets` holding `ipv4_prefixes` / `ipv6_prefixes`. Consumers may ignore it until the draft settles.
+
+Several entries may share one source (for example the three Anthropic crawlers publish one list): verification
+then proves the operator, not the product.
 
 Consumers should fetch these files on a schedule (never on a request path), refuse implausible changes, and keep the
 previous copy on failure. `creationTime` is the vendor's own stamp and can be old for lists that rarely change.

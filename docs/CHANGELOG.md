@@ -15,8 +15,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `data/catalog.json` 0.1.0 (reviewed 2026-12-17): 22 entries from 10 operators. AI training crawlers, AI search
   crawlers, user-initiated fetchers, hosted browser agents (Web Bot Auth signature agent, SAIL list), an open web
-  archive crawler, robots.txt control tokens and search engine crawlers as allowlist candidates. Every vendor ranges
-  URL was reachable and in the `prefixes_json` format on 2026-12-17.
+  archive crawler, robots.txt control tokens and search engine crawlers as allowlist candidates. Every
+  `prefixes_json` ranges URL was reachable on 2026-12-17; `anthropic.agent` uses a SAIL document (`sail_toml`, not
+  consumed by AiGuardBundle 0.1), and the entries from secondary sources are marked `to_confirm`.
 - `schema/catalog.schema.json` (JSON Schema draft 2020-12, `schema_version` 1).
 - `Nowo\AiCrawlerCatalog\AiCrawlerCatalog`: `dataPath()`, `schemaPath()`, `load()` with a schema version check, and
   `CatalogUnreadableException`.
