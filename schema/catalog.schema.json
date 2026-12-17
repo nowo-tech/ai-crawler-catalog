@@ -1,0 +1,110 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://github.com/nowo-tech/ai-crawler-catalog/blob/main/schema/catalog.schema.json",
+    "title": "AI crawler catalog",
+    "description": "Data-only catalog of AI crawlers, AI agents and search engine crawlers: User-Agent tokens, robots.txt tokens, vendor IP-range sources and verification methods. Schema version 1.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["schema_version", "catalog_version", "reviewed_at", "range_formats", "operators", "entries"],
+    "properties": {
+        "$schema": {"type": "string"},
+        "schema_version": {"const": 1},
+        "catalog_version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+        "reviewed_at": {"$ref": "#/$defs/date"},
+        "range_formats": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["prefixes_json", "sail_toml"],
+            "properties": {
+                "prefixes_json": {"type": "string", "minLength": 1},
+                "sail_toml": {"type": "string", "minLength": 1}
+            }
+        },
+        "operators": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["id", "name", "group", "website"],
+                "properties": {
+                    "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]{0,31}$"},
+                    "name": {"type": "string", "minLength": 1, "maxLength": 80},
+                    "group": {"enum": ["ai", "search_engine", "archive"]},
+                    "website": {"$ref": "#/$defs/https_url"}
+                }
+            }
+        },
+        "entries": {
+            "type": "array",
+            "minItems": 1,
+            "items": {"$ref": "#/$defs/entry"}
+        }
+    },
+    "$defs": {
+        "date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+        "https_url": {"type": "string", "pattern": "^https://(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\\.)+[a-z]{2,63}(/[^\\s]*)?$", "maxLength": 300},
+        "token": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"},
+        "entry": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "operator", "product", "purpose", "ua_tokens", "robots_tokens", "control_token", "honours_robots", "verification", "source", "reviewed_at", "to_confirm", "notes"],
+            "properties": {
+                "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]{0,31}\\.[a-z][a-z0-9_]{0,47}$"},
+                "operator": {"type": "string", "pattern": "^[a-z][a-z0-9_]{0,31}$"},
+                "product": {"type": "string", "minLength": 1, "maxLength": 80},
+                "purpose": {"enum": ["training", "search", "user_fetch", "agent", "assistant_api", "archive", "ads", "unknown"]},
+                "ua_tokens": {"type": "array", "items": {"$ref": "#/$defs/token"}, "uniqueItems": true},
+                "robots_tokens": {"type": "array", "items": {"$ref": "#/$defs/token"}, "uniqueItems": true},
+                "control_token": {"type": "boolean"},
+                "honours_robots": {"enum": ["yes", "no", "user_initiated", "unknown", "not_applicable"]},
+                "verification": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["methods", "ranges", "dns_suffixes", "signature_agent"],
+                    "properties": {
+                        "methods": {
+                            "type": "array",
+                            "uniqueItems": true,
+                            "items": {"enum": ["ua_token", "ip_ranges", "reverse_dns", "web_bot_auth", "sail"]}
+                        },
+                        "ranges": {
+                            "type": "array",
+                            "items": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "required": ["url", "format"],
+                                "properties": {
+                                    "url": {"$ref": "#/$defs/https_url"},
+                                    "format": {"enum": ["prefixes_json", "sail_toml"]}
+                                }
+                            }
+                        },
+                        "dns_suffixes": {
+                            "type": "array",
+                            "uniqueItems": true,
+                            "items": {"type": "string", "pattern": "^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$"}
+                        },
+                        "signature_agent": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/https_url"}]}
+                    }
+                },
+                "source": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["url", "quality"],
+                    "properties": {
+                        "url": {"$ref": "#/$defs/https_url"},
+                        "quality": {"enum": ["vendor", "secondary"]}
+                    }
+                },
+                "reviewed_at": {"$ref": "#/$defs/date"},
+                "to_confirm": {
+                    "type": "array",
+                    "uniqueItems": true,
+                    "items": {"enum": ["source", "ua_tokens", "robots_tokens", "control_token", "honours_robots", "verification", "dns_suffixes", "purpose"]}
+                },
+                "notes": {"type": "string", "maxLength": 400}
+            }
+        }
+    }
+}

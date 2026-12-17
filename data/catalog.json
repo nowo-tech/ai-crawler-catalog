@@ -1,0 +1,464 @@
+{
+    "$schema": "../schema/catalog.schema.json",
+    "schema_version": 1,
+    "catalog_version": "0.1.0",
+    "reviewed_at": "2026-12-17",
+    "range_formats": {
+        "prefixes_json": "JSON object with a creationTime string and a prefixes list; each prefix holds either ipv4Prefix or ipv6Prefix in CIDR notation",
+        "sail_toml": "SAIL document (draft-kelley-webbotauth-sail-00, not a standard): TOML with prefix_sets holding ipv4_prefixes / ipv6_prefixes"
+    },
+    "operators": [
+        {"id": "openai", "name": "OpenAI", "group": "ai", "website": "https://openai.com"},
+        {"id": "anthropic", "name": "Anthropic", "group": "ai", "website": "https://www.anthropic.com"},
+        {"id": "perplexity", "name": "Perplexity", "group": "ai", "website": "https://www.perplexity.ai"},
+        {"id": "commoncrawl", "name": "Common Crawl", "group": "archive", "website": "https://commoncrawl.org"},
+        {"id": "google", "name": "Google", "group": "search_engine", "website": "https://www.google.com"},
+        {"id": "microsoft", "name": "Microsoft", "group": "search_engine", "website": "https://www.bing.com"},
+        {"id": "apple", "name": "Apple", "group": "search_engine", "website": "https://www.apple.com"},
+        {"id": "duckduckgo", "name": "DuckDuckGo", "group": "search_engine", "website": "https://duckduckgo.com"},
+        {"id": "meta", "name": "Meta", "group": "ai", "website": "https://www.meta.com"},
+        {"id": "bytedance", "name": "ByteDance", "group": "ai", "website": "https://www.bytedance.com"}
+    ],
+    "entries": [
+        {
+            "id": "openai.gptbot",
+            "operator": "openai",
+            "product": "GPTBot",
+            "purpose": "training",
+            "ua_tokens": ["GPTBot"],
+            "robots_tokens": ["GPTBot"],
+            "control_token": false,
+            "honours_robots": "yes",
+            "verification": {
+                "methods": ["ip_ranges"],
+                "ranges": [{"url": "https://openai.com/gptbot.json", "format": "prefixes_json"}],
+                "dns_suffixes": [],
+                "signature_agent": null
+            },
+            "source": {"url": "https://developers.openai.com/api/docs/bots", "quality": "vendor"},
+            "reviewed_at": "2026-12-17",
+            "to_confirm": [],
+            "notes": "Crawls content that may be used to train generative models."
+        },
+        {
+            "id": "openai.searchbot",
+            "operator": "openai",
+            "product": "OAI-SearchBot",
+            "purpose": "search",
+            "ua_tokens": ["OAI-SearchBot"],
+            "robots_tokens": ["OAI-SearchBot"],
+            "control_token": false,
+            "honours_robots": "yes",
+            "verification": {
+                "methods": ["ip_ranges"],
+                "ranges": [{"url": "https://openai.com/searchbot.json", "format": "prefixes_json"}],
+                "dns_suffixes": [],
+                "signature_agent": null
+            },
+            "source": {"url": "https://developers.openai.com/api/docs/bots", "quality": "vendor"},
+            "reviewed_at": "2026-12-17",
+            "to_confirm": [],
+            "notes": "Search results surfaced in the vendor's assistant; not used for training according to the vendor."
+        },
+        {
+            "id": "openai.chatgpt_user",
+            "operator": "openai",
+            "product": "ChatGPT-User",
+            "purpose": "user_fetch",
+            "ua_tokens": ["ChatGPT-User"],
+            "robots_tokens": ["ChatGPT-User"],
+            "control_token": false,
+            "honours_robots": "user_initiated",
+            "verification": {
+                "methods": ["ip_ranges"],
+                "ranges": [{"url": "https://openai.com/chatgpt-user.json", "format": "prefixes_json"}],
+                "dns_suffixes": [],
+                "signature_agent": null
+            },
+            "source": {"url": "https://developers.openai.com/api/docs/bots", "quality": "vendor"},
+            "reviewed_at": "2026-12-17",
+            "to_confirm": [],
+            "notes": "Fetches made because a user asked; the vendor says robots.txt rules may not apply."
+        },
+        {
+            "id": "openai.adsbot",
+            "operator": "openai",
+            "product": "OAI-AdsBot",
+            "purpose": "ads",
+            "ua_tokens": ["OAI-AdsBot"],
+            "robots_tokens": ["OAI-AdsBot"],
+            "control_token": false,
+            "honours_robots": "unknown",
+            "verification": {
+                "methods": ["ip_ranges"],
+                "ranges": [{"url": "https://openai.com/adsbot.json", "format": "prefixes_json"}],
+                "dns_suffixes": [],
+                "signature_agent": null
+            },
+            "source": {"url": "https://developers.openai.com/api/docs/bots", "quality": "vendor"},
+            "reviewed_at": "2026-12-17",
+            "to_confirm": ["honours_robots"],
+            "notes": "Checks landing pages of advertisements; the robots.txt behaviour is described on the vendor page and still has to be recorded here."
+        },
+        {
+            "id": "openai.agent",
+            "operator": "openai",
+            "product": "ChatGPT agent",
+            "purpose": "agent",
+            "ua_tokens": [],
+            "robots_tokens": [],
+            "control_token": false,
+            "honours_robots": "not_applicable",
+            "verification": {
+                "methods": ["web_bot_auth"],
+                "ranges": [],
+                "dns_suffixes": [],
+                "signature_agent": "https://chatgpt.com"
+            },
+            "source": {"url": "https://help.openai.com/en/articles/11845367", "quality": "vendor"},
+            "reviewed_at": "2026-12-17",
+            "to_confirm": [],
+            "notes": "Browser agent that signs requests (RFC 9421, Signature-Agent header); keys in the directory at https://chatgpt.com/.well-known/http-message-signatures-directory. Ordinary browser User-Agent."
+        },
+        {
+            "id": "anthropic.claudebot",
+            "operator": "anthropic",
+            "product": "ClaudeBot",
+            "purpose": "training",
+            "ua_tokens": ["ClaudeBot"],
+            "robots_tokens": ["ClaudeBot"],
+            "control_token": false,
+            "honours_robots": "yes",
+            "verification": {
+                "methods": ["ip_ranges"],
+                "ranges": [{"url": "https://claude.com/crawling/bots.json", "format": "prefixes_json"}],
+                "dns_suffixes": [],
+                "signature_agent": null
+            },
+            "source": {"url": "https://support.claude.com/en/articles/8896518", "quality": "vendor"},
+            "reviewed_at": "2026-12-17",
+            "to_confirm": [],
+            "notes": "Honours Crawl-delay. The vendor does not recommend IP blocking as an opt-out; use robots.txt."
+        },
+        {
+            "id": "anthropic.claude_user",
+            "operator": "anthropic",
+            "product": "Claude-User",
+            "purpose": "user_fetch",
+            "ua_tokens": ["Claude-User"],
+            "robots_tokens": ["Claude-User"],
+            "control_token": false,
+            "honours_robots": "yes",
+            "verification": {
+                "methods": ["ip_ranges"],
+                "ranges": [{"url": "https://claude.com/crawling/bots.json", "format": "prefixes_json"}],
+                "dns_suffixes": [],
+                "signature_agent": null
+            },
+            "source": {"url": "https://support.claude.com/en/articles/8896518", "quality": "vendor"},
+            "reviewed_at": "2026-12-17",
+            "to_confirm": [],
+            "notes": "Fetches made because a user asked; independent robots.txt group."
+        },
+        {
+            "id": "anthropic.claude_searchbot",
+            "operator": "anthropic",
+            "product": "Claude-SearchBot",
+            "purpose": "search",
+            "ua_tokens": ["Claude-SearchBot"],
+            "robots_tokens": ["Claude-SearchBot"],
+            "control_token": false,
+            "honours_robots": "yes",
+            "verification": {
+                "methods": ["ip_ranges"],
+                "ranges": [{"url": "https://claude.com/crawling/bots.json", "format": "prefixes_json"}],
+                "dns_suffixes": [],
+                "signature_agent": null
+            },
+            "source": {"url": "https://support.claude.com/en/articles/8896518", "quality": "vendor"},
+            "reviewed_at": "2026-12-17",
+            "to_confirm": [],
+            "notes": "Indexes content for search results in the vendor's assistant; independent robots.txt group."
+        },
+        {
+            "id": "anthropic.agent",
+            "operator": "anthropic",
+            "product": "Claude-Agent",
+            "purpose": "agent",
+            "ua_tokens": ["Claude-Agent"],
+            "robots_tokens": [],
+            "control_token": false,
+            "honours_robots": "not_applicable",
+            "verification": {
+                "methods": ["sail"],
+                "ranges": [{"url": "https://claude.com/.well-known/sail", "format": "sail_toml"}],
+                "dns_suffixes": [],
+                "signature_agent": null
+            },
+            "source": {"url": "https://support.claude.com/en/articles/18234133", "quality": "vendor"},
+            "reviewed_at": "2026-12-17",
+            "to_confirm": [],
+            "notes": "Hosted browser: an ordinary browser User-Agent plus the Claude-Agent token. The vendor says anyone can send the same User-Agent; the SAIL list format is an Internet-Draft, not a standard."
+        },
+        {
+            "id": "anthropic.legacy",
+            "operator": "anthropic",
+            "product": "anthropic-ai",
+            "purpose": "training",
+            "ua_tokens": ["anthropic-ai"],
+            "robots_tokens": ["anthropic-ai"],
+            "control_token": false,
+            "honours_robots": "unknown",
+            "verification": {
+                "methods": ["ua_token"],
+                "ranges": [],
+                "dns_suffixes": [],
+                "signature_agent": null
+            },
+            "source": {"url": "https://support.claude.com/en/articles/8896518", "quality": "vendor"},
+            "reviewed_at": "2026-12-17",
+            "to_confirm": ["honours_robots", "ua_tokens"],
+            "notes": "Legacy token kept in robots.txt groups; whether any traffic still sends it as a User-Agent is not documented."
+        },
+        {
+            "id": "perplexity.bot",
+            "operator": "perplexity",
+            "product": "PerplexityBot",
+            "purpose": "search",
+            "ua_tokens": ["PerplexityBot"],
+            "robots_tokens": ["PerplexityBot"],
+            "control_token": false,
+            "honours_robots": "yes",
+            "verification": {
+                "methods": ["ip_ranges"],
+                "ranges": [{"url": "https://www.perplexity.ai/perplexitybot.json", "format": "prefixes_json"}],
+                "dns_suffixes": [],
+                "signature_agent": null
+            },
+            "source": {"url": "https://docs.perplexity.ai/guides/bots", "quality": "vendor"},
+            "reviewed_at": "2026-12-17",
+            "to_confirm": [],
+            "notes": "Search index; the vendor states it is not used to train foundation models."
+        },
+        {
+            "id": "perplexity.user",
+            "operator": "perplexity",
+            "product": "Perplexity-User",
+            "purpose": "user_fetch",
+            "ua_tokens": ["Perplexity-User"],
+            "robots_tokens": ["Perplexity-User"],
+            "control_token": false,
+            "honours_robots": "no",
+            "verification": {
+                "methods": ["ip_ranges"],
+                "ranges": [{"url": "https://www.perplexity.ai/perplexity-user.json", "format": "prefixes_json"}],
+                "dns_suffixes": [],
+                "signature_agent": null
+            },
+            "source": {"url": "https://docs.perplexity.ai/guides/bots", "quality": "vendor"},
+            "reviewed_at": "2026-12-17",
+            "to_confirm": [],
+            "notes": "Fetches made because a user asked; the vendor says it generally ignores robots.txt."
+        },
+        {
+            "id": "commoncrawl.ccbot",
+            "operator": "commoncrawl",
+            "product": "CCBot",
+            "purpose": "archive",
+            "ua_tokens": ["CCBot"],
+            "robots_tokens": ["CCBot"],
+            "control_token": false,
+            "honours_robots": "yes",
+            "verification": {
+                "methods": ["ip_ranges", "reverse_dns"],
+                "ranges": [{"url": "https://index.commoncrawl.org/ccbot.json", "format": "prefixes_json"}],
+                "dns_suffixes": ["crawl.commoncrawl.org"],
+                "signature_agent": null
+            },
+            "source": {"url": "https://commoncrawl.org/ccbot", "quality": "vendor"},
+            "reviewed_at": "2026-12-17",
+            "to_confirm": [],
+            "notes": "Open web archive; its datasets are widely used to train models."
+        },
+        {
+            "id": "google.extended",
+            "operator": "google",
+            "product": "Google-Extended",
+            "purpose": "training",
+            "ua_tokens": [],
+            "robots_tokens": ["Google-Extended"],
+            "control_token": true,
+            "honours_robots": "yes",
+            "verification": {
+                "methods": [],
+                "ranges": [],
+                "dns_suffixes": [],
+                "signature_agent": null
+            },
+            "source": {"url": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers", "quality": "vendor"},
+            "reviewed_at": "2026-12-17",
+            "to_confirm": [],
+            "notes": "robots.txt control token only, with no separate User-Agent and no own traffic: it cannot be detected or blocked at request time."
+        },
+        {
+            "id": "google.googlebot",
+            "operator": "google",
+            "product": "Googlebot",
+            "purpose": "search",
+            "ua_tokens": ["Googlebot"],
+            "robots_tokens": ["Googlebot"],
+            "control_token": false,
+            "honours_robots": "yes",
+            "verification": {
+                "methods": ["ip_ranges", "reverse_dns"],
+                "ranges": [{"url": "https://developers.google.com/static/crawling/ipranges/common-crawlers.json", "format": "prefixes_json"}],
+                "dns_suffixes": ["googlebot.com", "google.com"],
+                "signature_agent": null
+            },
+            "source": {"url": "https://developers.google.com/search/docs/crawling-indexing/verifying-googlebot", "quality": "vendor"},
+            "reviewed_at": "2026-12-17",
+            "to_confirm": [],
+            "notes": "Search engine crawler; allowlist candidate. The ranges file covers all common crawlers of the operator."
+        },
+        {
+            "id": "microsoft.bingbot",
+            "operator": "microsoft",
+            "product": "bingbot",
+            "purpose": "search",
+            "ua_tokens": ["bingbot"],
+            "robots_tokens": ["bingbot"],
+            "control_token": false,
+            "honours_robots": "yes",
+            "verification": {
+                "methods": ["ip_ranges", "reverse_dns"],
+                "ranges": [{"url": "https://www.bing.com/toolbox/bingbot.json", "format": "prefixes_json"}],
+                "dns_suffixes": ["search.msn.com"],
+                "signature_agent": null
+            },
+            "source": {"url": "https://www.bing.com/webmasters/help/which-crawlers-does-bing-use-8c184ec0", "quality": "vendor"},
+            "reviewed_at": "2026-12-17",
+            "to_confirm": ["source", "dns_suffixes"],
+            "notes": "Search engine crawler; allowlist candidate. The ranges file was reachable on 2026-12-17 (creationTime 2024-01-03); the vendor page still has to be re-read."
+        },
+        {
+            "id": "apple.applebot",
+            "operator": "apple",
+            "product": "Applebot",
+            "purpose": "search",
+            "ua_tokens": ["Applebot"],
+            "robots_tokens": ["Applebot"],
+            "control_token": false,
+            "honours_robots": "yes",
+            "verification": {
+                "methods": ["ip_ranges", "reverse_dns"],
+                "ranges": [{"url": "https://search.developer.apple.com/applebot.json", "format": "prefixes_json"}],
+                "dns_suffixes": ["applebot.apple.com"],
+                "signature_agent": null
+            },
+            "source": {"url": "https://support.apple.com/en-us/119829", "quality": "vendor"},
+            "reviewed_at": "2026-12-17",
+            "to_confirm": ["source", "dns_suffixes"],
+            "notes": "Search engine crawler; allowlist candidate. The ranges file was reachable on 2026-12-17; the vendor page still has to be re-read."
+        },
+        {
+            "id": "apple.extended",
+            "operator": "apple",
+            "product": "Applebot-Extended",
+            "purpose": "training",
+            "ua_tokens": [],
+            "robots_tokens": ["Applebot-Extended"],
+            "control_token": true,
+            "honours_robots": "yes",
+            "verification": {
+                "methods": [],
+                "ranges": [],
+                "dns_suffixes": [],
+                "signature_agent": null
+            },
+            "source": {"url": "https://darkvisitors.com/agents", "quality": "secondary"},
+            "reviewed_at": "2026-12-17",
+            "to_confirm": ["source", "control_token"],
+            "notes": "Reported as a robots.txt control token that does not crawl; to be confirmed against the vendor page."
+        },
+        {
+            "id": "duckduckgo.duckduckbot",
+            "operator": "duckduckgo",
+            "product": "DuckDuckBot",
+            "purpose": "search",
+            "ua_tokens": ["DuckDuckBot"],
+            "robots_tokens": ["DuckDuckBot"],
+            "control_token": false,
+            "honours_robots": "yes",
+            "verification": {
+                "methods": ["ip_ranges"],
+                "ranges": [{"url": "https://duckduckgo.com/duckduckbot.json", "format": "prefixes_json"}],
+                "dns_suffixes": [],
+                "signature_agent": null
+            },
+            "source": {"url": "https://duckduckgo.com/duckduckgo-help-pages/results/duckduckbot", "quality": "vendor"},
+            "reviewed_at": "2026-12-17",
+            "to_confirm": ["source"],
+            "notes": "Search engine crawler; allowlist candidate. The ranges file was reachable on 2026-12-17; the vendor page still has to be re-read."
+        },
+        {
+            "id": "meta.external_agent",
+            "operator": "meta",
+            "product": "Meta-ExternalAgent",
+            "purpose": "training",
+            "ua_tokens": ["meta-externalagent"],
+            "robots_tokens": ["meta-externalagent"],
+            "control_token": false,
+            "honours_robots": "unknown",
+            "verification": {
+                "methods": ["ua_token"],
+                "ranges": [],
+                "dns_suffixes": [],
+                "signature_agent": null
+            },
+            "source": {"url": "https://darkvisitors.com/agents", "quality": "secondary"},
+            "reviewed_at": "2026-12-17",
+            "to_confirm": ["source", "honours_robots", "verification"],
+            "notes": "Reported as a training crawler; vendor documentation and ranges still to be confirmed."
+        },
+        {
+            "id": "meta.external_fetcher",
+            "operator": "meta",
+            "product": "Meta-ExternalFetcher",
+            "purpose": "user_fetch",
+            "ua_tokens": ["meta-externalfetcher"],
+            "robots_tokens": ["meta-externalfetcher"],
+            "control_token": false,
+            "honours_robots": "unknown",
+            "verification": {
+                "methods": ["ua_token"],
+                "ranges": [],
+                "dns_suffixes": [],
+                "signature_agent": null
+            },
+            "source": {"url": "https://darkvisitors.com/agents", "quality": "secondary"},
+            "reviewed_at": "2026-12-17",
+            "to_confirm": ["source", "honours_robots", "verification"],
+            "notes": "Reported as a user-initiated fetcher; vendor documentation and ranges still to be confirmed."
+        },
+        {
+            "id": "bytedance.bytespider",
+            "operator": "bytedance",
+            "product": "Bytespider",
+            "purpose": "training",
+            "ua_tokens": ["Bytespider"],
+            "robots_tokens": ["Bytespider"],
+            "control_token": false,
+            "honours_robots": "unknown",
+            "verification": {
+                "methods": ["ua_token"],
+                "ranges": [],
+                "dns_suffixes": [],
+                "signature_agent": null
+            },
+            "source": {"url": "https://darkvisitors.com/agents", "quality": "secondary"},
+            "reviewed_at": "2026-12-17",
+            "to_confirm": ["source", "honours_robots"],
+            "notes": "No public vendor documentation or ranges found; secondary reports of robots.txt non-compliance. A User-Agent claim is self-declaring, so it classifies as a declared bot."
+        }
+    ]
+}
